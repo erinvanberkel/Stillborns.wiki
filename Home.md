@@ -2,8 +2,8 @@ Welcome to the Stillborns wiki!
 
 Trim the fastq files
 
-''''
-#!/bin/bash
+
+'''' #!/bin/bash
 #SBATCH -J trim-184M
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
@@ -32,4 +32,4 @@ do
         trimmomatic PE -threads 8 -summary $outID.stats $fastq1 $fastq2  -baseout $outID'_t'.fastq.gz \
                 HEADCROP:1 ILLUMINACLIP:adapters.fa:2:30:10 LEADING:28 SLIDINGWINDOW:15:28 MINLEN:75
 
-    done
+    done ''''

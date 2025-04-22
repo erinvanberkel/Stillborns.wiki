@@ -33,4 +33,3 @@ do
                 HEADCROP:1 ILLUMINACLIP:adapters.fa:2:30:10 LEADING:28 SLIDINGWINDOW:15:28 MINLEN:75
 
     done
-''''

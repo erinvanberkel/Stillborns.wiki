@@ -73,4 +73,29 @@ Use this to get a spreadsheet with the coverage and number of reads
     done
 
 
-    
+Add or Replace Read Groups
+
+    #!/bin/bash
+    #SBATCH -J 183_RG
+    #SBATCH --nodes=1
+    #SBATCH --cpus-per-task=1
+    #SBATCH --mem 4GB
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p campus
+    #SBATCH -q campus
+    #SBATCH -t 09:55:00
+
+
+    module load gatk/4.2.2.0 Python/3.9.10-gcc
+
+    gatk \
+    AddOrReplaceReadGroups \
+        --INPUT 183_sorted.bam \
+        --OUTPUT 183_sorted.RG.bam  \
+        --RGSM 183 \
+        --RGLB 183 \
+        --RGPL ILLUMINA \
+        --RGPU 183
+
+    module load samtools/1.16.1-gcc
+    samtools index 183_sorted.RG.bam

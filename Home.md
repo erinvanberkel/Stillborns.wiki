@@ -33,3 +33,44 @@ Trim the fastq files
                     HEADCROP:1 ILLUMINACLIP:adapters.fa:2:30:10 LEADING:28 SLIDINGWINDOW:15:28 MINLEN:75
 
         done
+
+After mapping:
+Look at the coverage
+
+     for file in *.bam; do
+>     samtools idxstats "$file" | awk -vreadlen=150 '
+>         {
+>             len += $2
+>             nreads += $3
+>         }
+>         END {
+>             printf "%s\tEstimated coverage: %.2fx\n", FILENAME, nreads * readlen * 2 / len
+>         }
+>     ' FILENAME="$file"
+> done
+
+This doesn't have to be scheduled unless you want the file to save. Make sure to keep track of the number of mapped and unmapped reads and the number of reads lost to trimming.
+
+Use this to get a spreadsheet with the coverage and number of reads   
+
+    #!/bin/bash
+    #SBATCH -J readcount
+    #SBATCH --nodes=1
+    #SBATCH --cpus-per-task=1
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p short
+    #SBATCH -q short
+    #SBATCH -t 02:55:00
+
+    echo -e "Filename\tTotal_Reads\tMapped_Reads\tUnmapped_Reads" > bam_read_counts.tsv
+
+    # Loop through all BAM files
+    for bam in *.bam; do
+        total=$(samtools view -c "$bam")
+        mapped=$(samtools view -c -F 4 "$bam")
+        unmapped=$((total - mapped))
+        echo -e "${bam}\t${total}\t${mapped}\t${unmapped}" >> bam_read_counts.tsv
+    done
+
+
+    

@@ -103,7 +103,7 @@ Add or Replace Read Groups and Samtools Index
 GATK Haplotype Caller
 
     #!/bin/bash
-    #SBATCH -J FHVH_vcf
+    #SBATCH -J 183_gatk
     #SBATCH --nodes=1
     #SBATCH --cpus-per-task=4
     #SBATCH --mem 16GB

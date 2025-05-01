@@ -73,7 +73,7 @@ Use this to get a spreadsheet with the coverage and number of reads
     done
 
 
-Add or Replace Read Groups
+Add or Replace Read Groups and Samtools Index 
 
     #!/bin/bash
     #SBATCH -J 183_RG

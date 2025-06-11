@@ -145,23 +145,24 @@ Genomics DB Import
          -L chrom.list
 
 To run faster: increase batch size, increase memory, split chromosomes
+
 Cohort Sample Map:
-183     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/183.g.vcf
-184     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/184.g.vcf
-191     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/191.g.vcf
-204     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/204.g.vcf
-205     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/205.g.vcf
-207     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/207.g.vcf
-208     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/208.g.vcf
-209     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/209.g.vcf
-213     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/213.g.vcf
-14P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/14P.g.vcf
-15P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/15P.g.vcf
-18P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/18P.g.vcf
-21P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/21P.g.vcf
-2P      /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/2P.g.vcf
-5P      /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/5P.g.vcf
-8P      /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/8P.g.vcf
+    183     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/183.g.vcf
+    184     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/184.g.vcf
+    191     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/191.g.vcf
+    204     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/204.g.vcf
+    205     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/205.g.vcf
+    207     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/207.g.vcf
+    208     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/208.g.vcf
+    209     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/209.g.vcf
+    213     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/213.g.vcf
+    14P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/14P.g.vcf
+    15P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/15P.g.vcf
+    18P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/18P.g.vcf
+    21P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/21P.g.vcf
+    2P      /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/2P.g.vcf
+    5P      /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/5P.g.vcf
+    8P      /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/8P.g.vcf
 
 
 Genotype GVCFs

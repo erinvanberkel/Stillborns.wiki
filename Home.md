@@ -120,4 +120,66 @@ GATK Haplotype Caller
         -I 183_sorted.RG.bam \
         -O 183.vcf \
         -bamout 183.RG.realigned.bam \
+  
+Genomics DB Import
+
+    
+    #!/bin/bash
+    #SBATCH -J genomicsdb
+    #SBATCH --nodes=1
+    #SBATCH --cpus-per-task=4
+    #SBATCH --mem 64GB
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p long
+    #SBATCH -q long
+    #SBATCH -t 72:00:00
+
+    module load gatk/4.2.2.0 Python/3.9.10-gcc
+
+    gatk --java-options "-Xmx48g -Xms48g" GenomicsDBImport \
+         --sample-name-map cohort.sample_map \
+         --genomicsdb-workspace-path genomics_db \
+         --tmp-dir /lustre/isaac24/scratch/evanberk/genomicdb_temp \
+         --batch-size 80 \
+         --reader-threads 8 \
+         -L chrom.list
+
+To run faster: increase batch size, increase memory, split chromosomes
+Cohort Sample Map:
+183     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/183.g.vcf
+184     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/184.g.vcf
+191     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/191.g.vcf
+204     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/204.g.vcf
+205     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/205.g.vcf
+207     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/207.g.vcf
+208     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/208.g.vcf
+209     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/209.g.vcf
+213     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/gvcf/213.g.vcf
+14P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/14P.g.vcf
+15P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/15P.g.vcf
+18P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/18P.g.vcf
+21P     /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/21P.g.vcf
+2P      /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/2P.g.vcf
+5P      /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/5P.g.vcf
+8P      /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/gatk/8P.g.vcf
+
+
+Genotype GVCFs
+
+    #!/bin/bash
+    #SBATCH -J genotype_gvcfs
+    #SBATCH --nodes=1
+    #SBATCH --cpus-per-task=6
+    #SBATCH --mem 64GB
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p long
+    #SBATCH -q long
+    #SBATCH -t 72:00:00
+
+    module load gatk/4.2.2.0 Python/3.9.10-gcc
+
+    gatk --java-options "-Xmx16g" GenotypeGVCFs \
+       -R  /lustre/isaac24/proj/UTK0204/evanberk/wagyu/data/GCF_002263795.3_ARS-UCD2.0_genomic.fna \
+       -V gendb://genomics_db \
+       -O stillborn_genotypegvcfs.vcf.gz
    

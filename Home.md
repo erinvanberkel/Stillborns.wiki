@@ -184,3 +184,26 @@ Genotype GVCFs
        -V gendb://genomics_db \
        -O stillborn_genotypegvcfs.vcf.gz
    
+Select Variants
+
+`#!/bin/bash
+#SBATCH -J splitVCF
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p condo-ut-genomics
+#SBATCH -q genomics
+#SBATCH -t 24:00:00
+
+module load gatk
+module load Python/3.9.10-gcc
+
+gatk SelectVariants \
+    -V /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/genomicdb/stillborn_genotypegvcfs.vcf.gz \
+    -select-type SNP \
+    -O stillborn_SNP.vcf.gz
+
+gatk SelectVariants \
+    -V /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/genomicdb/stillborn_genotypegvcfs.vcf.gz \
+    -select-type INDEL \
+    -O stillborn_INDEL.vcf.gz`

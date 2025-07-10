@@ -210,7 +210,7 @@ gatk SelectVariants \
 
 Variant Filtration
 
-'''#!/bin/bash
+```#!/bin/bash
 #SBATCH -J filter
 #SBATCH --nodes=1
 #SBATCH --ntasks=4

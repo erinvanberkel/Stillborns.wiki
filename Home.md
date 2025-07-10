@@ -208,7 +208,8 @@ gatk SelectVariants \
 gatk SelectVariants \
     -V /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/genomicdb/stillborn_genotypegvcfs.vcf.gz \
     -select-type INDEL \
-    -O stillborn_INDEL.vcf.gz```
+    -O stillborn_INDEL.vcf.gz
+```
 
 
 Variant Filtration

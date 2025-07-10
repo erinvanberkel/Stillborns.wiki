@@ -207,3 +207,30 @@ gatk SelectVariants \
     -V /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/genomicdb/stillborn_genotypegvcfs.vcf.gz \
     -select-type INDEL \
     -O stillborn_INDEL.vcf.gz```
+
+Variant Filtration
+'''#!/bin/bash
+#SBATCH -J filter
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p condo-ut-genomics
+#SBATCH -q genomics
+#SBATCH -t 24:00:00
+
+module load gatk
+module load Python/3.9.10-gcc
+
+gatk VariantFiltration \
+    -V stillborn_SNP.vcf.gz \
+    -filter "QD < 5.0" --filter-name "QD5" \
+    -filter "SOR > 2.5" --filter-name "SOR2.5" \
+    -filter "FS > 20.0" --filter-name "FS20" \
+    -filter "MQ < 50.0" --filter-name "MQ50" \
+    -O stillborn_filtSNP.vcf.gz
+
+gatk VariantFiltration \
+    -V stillborn_INDEL.vcf.gz \
+    -filter "QD < 5.0" --filter-name "QD5" \
+    -filter "FS > 20.0" --filter-name "FS20" \
+    -O stillborn_filtINDEL.vcf.gz```

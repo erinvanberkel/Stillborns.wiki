@@ -182,8 +182,9 @@ Genotype GVCFs
     gatk --java-options "-Xmx16g" GenotypeGVCFs \
        -R  /lustre/isaac24/proj/UTK0204/evanberk/wagyu/data/GCF_002263795.3_ARS-UCD2.0_genomic.fna \
        -V gendb://genomics_db \
-       -O stillborn_genotypegvcfs.vcf.gz
+       -O stillborn_genotypegvcfs.vcf.gz```
    
+
 Select Variants
 
 ```#!/bin/bash
@@ -208,7 +209,9 @@ gatk SelectVariants \
     -select-type INDEL \
     -O stillborn_INDEL.vcf.gz
 
+
 Variant Filtration
+
 
 ```#!/bin/bash
 #SBATCH -J filter

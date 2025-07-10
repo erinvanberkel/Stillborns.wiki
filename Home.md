@@ -209,6 +209,7 @@ gatk SelectVariants \
     -O stillborn_INDEL.vcf.gz```
 
 Variant Filtration
+
 '''#!/bin/bash
 #SBATCH -J filter
 #SBATCH --nodes=1

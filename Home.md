@@ -187,7 +187,8 @@ Genotype GVCFs
 
 Select Variants
 
-```#!/bin/bash
+```bash
+#!/bin/bash
 #SBATCH -J splitVCF
 #SBATCH --nodes=1
 #SBATCH --ntasks=4

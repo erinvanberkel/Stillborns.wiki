@@ -186,7 +186,7 @@ Genotype GVCFs
    
 Select Variants
 
-`#!/bin/bash
+```#!/bin/bash
 #SBATCH -J splitVCF
 #SBATCH --nodes=1
 #SBATCH --ntasks=4
@@ -206,4 +206,4 @@ gatk SelectVariants \
 gatk SelectVariants \
     -V /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/gatk/genomicdb/stillborn_genotypegvcfs.vcf.gz \
     -select-type INDEL \
-    -O stillborn_INDEL.vcf.gz`
+    -O stillborn_INDEL.vcf.gz```

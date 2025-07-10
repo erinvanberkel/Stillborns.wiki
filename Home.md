@@ -213,8 +213,7 @@ gatk SelectVariants \
 Variant Filtration
 
 
-```#!/bin/bash
-#SBATCH -J filter
+```#SBATCH -J filter
 #SBATCH --nodes=1
 #SBATCH --ntasks=4
 #SBATCH -A ISAAC-UTK0204

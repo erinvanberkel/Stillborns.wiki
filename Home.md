@@ -240,3 +240,21 @@ gatk VariantFiltration \
     -filter "FS > 20.0" --filter-name "FS20" \
     -O stillborn_filtINDEL.vcf.gz
 ```
+
+Number of Variants after Joint Calling
+
+```
+#!/bin/bash
+#SBATCH -J view
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 1:00:00
+
+module load bcftools/1.19-gcc
+
+bcftools view -H all_filt_variants.vcf.gz | wc -l
+```
+

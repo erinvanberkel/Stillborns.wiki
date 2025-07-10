@@ -213,7 +213,7 @@ gatk SelectVariants \
 
 Variant Filtration
 
-
+```bash
 #SBATCH -J filter
 #SBATCH --nodes=1
 #SBATCH --ntasks=4
@@ -237,4 +237,4 @@ gatk VariantFiltration \
     -V stillborn_INDEL.vcf.gz \
     -filter "QD < 5.0" --filter-name "QD5" \
     -filter "FS > 20.0" --filter-name "FS20" \
-    -O stillborn_filtINDEL.vcf.gz
+    -O stillborn_filtINDEL.vcf.gz```

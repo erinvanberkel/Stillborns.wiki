@@ -25,4 +25,4 @@
         H=$outdir/${sample}_insert_metrics.pdf \
         M=0.5
 
-done````
+done

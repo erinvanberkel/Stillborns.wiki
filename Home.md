@@ -258,3 +258,33 @@ module load bcftools/1.19-gcc
 bcftools view -H all_filt_variants.vcf.gz | wc -l
 ```
 
+```
+#!/bin/bash
+#SBATCH -J deepvariant_controls_2
+#SBATCH --nodes=1
+#SBATCH --ntasks=24
+#SBATCH --mem=72GB
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p long
+#SBATCH -q long
+#SBATCH -t 72:00:00
+
+for bam in /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled2/markdups/*markdups.bam ; do
+    id=$(basename "${bam}" .bam )
+    out_dir="/lustre/isaac24/scratch/evanberk/dv_variantcalling"
+    intermediate_dir="${out_dir}/intermediate/${id}"
+    mkdir -p "${intermediate_dir}"
+    singularity exec --cleanenv /lustre/isaac24/proj/UTK0204/lmajeres/tools/deepvariant_latest.sif \
+    run_deepvariant \
+    --model_type=WGS \
+    --vcf_stats_report=true \
+    --postprocess_cpus=0 \
+    --make_examples_extra_args='small_model_call_multiallelics=false' \
+    --ref=/lustre/isaac24/proj/UTK0204/evanberk/wagyu/data/GCF_002263795.3_ARS-UCD2.0_genomic.fna \
+    --reads=${bam} \
+    --output_vcf=${out_dir}/vcf/${id}.vcf.gz \
+    --output_gvcf=${out_dir}/gvcf/${id}.g.vcf.gz \
+    --intermediate_results_dir ${intermediate_dir} \
+    --num_shards=${SLURM_NTASKS}
+done
+```

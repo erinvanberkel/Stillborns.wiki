@@ -51,6 +51,29 @@ Look at the coverage
 
 This doesn't have to be scheduled unless you want the file to save. Make sure to keep track of the number of mapped and unmapped reads and the number of reads lost to trimming.
 
+````
+#!/bin/bash
+#SBATCH -J 183M_bwa
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem 36gb
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p long
+#SBATCH -q long
+#SBATCH -t 72:00:00
+
+
+module load bwa
+module load samtools/1.16.1-gcc
+
+bwa mem -t 16 \
+/lustre/isaac24/proj/UTK0204/evanberk/wagyu/data/GCF_002263795.3_ARS-UCD2.0_genomic.fna \
+/lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/trim/183M_R1_t_1P.fastq \
+/lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/trim/183M_R1_t_2P.fastq \
+| samtools sort -@ 3 -m 4G \
+-o 183_sorted.bam
+```
+
 Use this to get a spreadsheet with the coverage and number of reads   
 
     #!/bin/bash

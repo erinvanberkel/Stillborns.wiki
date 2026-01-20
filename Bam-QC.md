@@ -26,3 +26,12 @@
         M=0.5
 
 done
+
+Grab all of the genotypes at a specific location
+
+```
+bcftools query \
+>   -r NC_037346.1:43124989 \
+>   -f '[%SAMPLE\t%GT]\n' \
+>   stillborn_glnexus_run_1_19_removed_filt_cases_noncases.bcf
+```

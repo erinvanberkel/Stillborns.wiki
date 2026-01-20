@@ -311,3 +311,11 @@ for bam in /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled2/markdups/*markdup
     --num_shards=${SLURM_NTASKS}
 done
 ```
+Grab all of the genotypes at a specific location
+
+```
+bcftools query \
+>   -r NC_037346.1:43124989 \
+>   -f '[%SAMPLE\t%GT]\n' \
+>   stillborn_glnexus_run_1_19_removed_filt_cases_noncases.bcf
+```

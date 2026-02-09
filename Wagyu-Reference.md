@@ -40,6 +40,27 @@ bwa mem -t 16 \
 -o 183_wagyuref_sorted.bam
 ```
 
+Index & Flagstat
+
+```
+#!/bin/bash
+#SBATCH -J index_flagstat
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=1
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 02:55:00
+
+
+module load samtools/1.16.1-gcc
+for bam in *sorted.bam
+do
+        samtools index "$bam"
+        samtools flagstat "$bam" > "${bam%sorted.bam}.flagstat.txt"
+done
+```
+
 Variant Calling (with sample name ID change)
 
 ```

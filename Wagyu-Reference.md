@@ -15,6 +15,31 @@ samtools faidx \
 /lustre/isaac24/proj/UTK0204/evanberk/wagyu/data/wagyu_ref/GCA_040286185.1_UOA_Wagyu_1_genomic.fna
 ```
 
+Mapping
+
+```
+#!/bin/bash
+#SBATCH -J 183M_bwa
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem 36gb
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p long
+#SBATCH -q long
+#SBATCH -t 72:00:00
+
+
+module load bwa
+module load samtools/1.16.1-gcc
+
+bwa mem -t 16 \
+/lustre/isaac24/proj/UTK0204/evanberk/wagyu/data/wagyu_ref/GCA_040286185.1_UOA_Wagyu_1_genomic.fna  \
+/lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/trim/trim_qsh/183M_t_1P.fastq \
+/lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/trim/trim_qsh/183M_t_2P.fastq  \
+| samtools sort -@ 3 -m 4G \
+-o 183_wagyuref_sorted.bam
+```
+
 Variant Calling (with sample name ID change)
 
 ```

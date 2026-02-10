@@ -15,6 +15,49 @@ samtools faidx \
 /lustre/isaac24/proj/UTK0204/evanberk/wagyu/data/wagyu_ref/GCA_040286185.1_UOA_Wagyu_1_genomic.fna
 ```
 
+Trim
+
+```#!/bin/bash
+#SBATCH -J trim_loop
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=1
+#SBATCH -A ACF-UTK0171
+#SBATCH -p condo-trowan1
+#SBATCH -q condo
+#SBATCH -t 48:00:00
+
+module load trimmomatic
+
+DATA_DIR="/lustre/isaac24/proj/UTK0204/evanberk/wagyu/data/horned_wagyu"
+
+for R1 in "$DATA_DIR"/*_R1_001.fastq.gz
+do
+    ID=$(basename "$R1" _R1_001.fastq.gz)
+    R2="$DATA_DIR/${ID}_R2_001.fastq.gz"
+
+    if [[ ! -f "$R2" ]]; then
+        echo "WARNING: missing R2 for $ID, skipping"
+        continue
+    fi
+
+    # Extract "183M"
+    SAMPLE=$(echo "$ID" | cut -d'_' -f2)
+
+    BASEOUT="${SAMPLE}_t.fastq"
+
+    trimmomatic PE -threads 8 \
+      "$R1" "$R2" \
+      -baseout "$BASEOUT" \
+      -summary "${SAMPLE}_t_stats.txt" \
+      HEADCROP:1 \
+      ILLUMINACLIP:/lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/trim/adapters.fa:2:30:10 \
+      LEADING:28 \
+      SLIDINGWINDOW:15:28 \
+      MINLEN:75
+done
+```
+
+
 Mapping
 
 ```

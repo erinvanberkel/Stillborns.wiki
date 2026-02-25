@@ -319,3 +319,26 @@ bcftools query \
 >   -f '[%SAMPLE\t%GT]\n' \
 >   stillborn_glnexus_run_1_19_removed_filt_cases_noncases.bcf
 ```
+
+
+In case the bcfs need to be reheaded
+
+```
+for f in /lustre/isaac24/scratch/evanberk/dv_variantcalling/gvcf/*_markdups.g.vcf.gz
+do
+    # extract the sample name from the filename (everything before "_markdups")
+    sample=$(basename "$f" | cut -d'_' -f1)
+
+    # make a new fixed file
+    out=${f/_markdups.g.vcf.gz/_fixed.g.vcf.gz}
+
+    echo "Fixing $f -> $out with sample name $sample"
+
+    # reheader into new file
+    bcftools reheader -s <(echo $sample) "$f" -o "$out"
+
+    # index the new file
+    bcftools index -f "$out"
+done
+
+```

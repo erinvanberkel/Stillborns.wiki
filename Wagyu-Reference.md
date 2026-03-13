@@ -173,3 +173,62 @@ for bam in /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/wagyu_ref/map; 
     --intermediate_results_dir ${intermediate_dir} \
     --num_shards=${SLURM_NTASKS}
 done
+
+GLnexus
+
+```
+#!/bin/bash
+#SBATCH -J gl_nexus
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem 350GB
+#SBATCH -A ACF-UTK0171
+#SBATCH -p condo-trowan1
+#SBATCH -q condo
+#SBATCH -t 24:00:00
+
+
+singularity exec --cleanenv /lustre/isaac24/proj/UTK0204/lmajeres/tools/glnexus_v1.4.1.sif \
+glnexus_cli --config DeepVariant \
+--dir /lustre/isaac24/scratch/evanberk/stillborn_wagyuref/glnexus1 \
+-m 350GB \
+-a \
+/lustre/isaac24/scratch/evanberk/dv_wagyu_ref/gvcf/*_wagyuref_sorted.g.vcf.gz > stillborn_glnexus_run_2_18_wagyuref.bcf
+```
+
+Filter hom nonref cases
+
+```
+#!/bin/bash
+#SBATCH -J hom_nonref
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem 25GB
+#SBATCH -A ACF-UTK0171
+#SBATCH -p condo-trowan1
+#SBATCH -q condo
+#SBATCH -t 01:00:00
+
+module load bcftools
+bcftools view -Ob -i 'GT[2]="AA" && GT[3]="AA" && GT[5]="AA" && GT[6]="AA" && GT[7]="AA" && GT[8]="AA" && GT[9]="AA" && GT[10]="AA" && GT[11]="AA" && $
+bcftools view -H hom_nonref_cases.bcf | wc -l
+```
+
+Filter out hom nonref controls
+
+```
+#!/bin/bash
+#SBATCH -J filt_cases_noncases
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem 25GB
+#SBATCH -A ACF-UTK0171
+#SBATCH -p condo-trowan1
+#SBATCH -q condo
+#SBATCH -t 01:00:00
+
+module load bcftools
+bcftools view -Ob -i 'GT[0]!="AA" && GT[1]!="AA" && GT[4]!="AA" && GT[12]!="AA" && GT[13]!="AA" && GT[15]!="AA" && GT[16]!="AA" && GT[18]!="AA" && GT[$
+bcftools view -H filt-cases-noncases.bcf | wc -l
+
+```

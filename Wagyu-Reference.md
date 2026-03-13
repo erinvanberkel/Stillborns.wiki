@@ -176,6 +176,7 @@ done
 
 GLnexus
 
+
 ```
 #!/bin/bash
 #SBATCH -J gl_nexus
@@ -196,7 +197,9 @@ glnexus_cli --config DeepVariant \
 /lustre/isaac24/scratch/evanberk/dv_wagyu_ref/gvcf/*_wagyuref_sorted.g.vcf.gz > stillborn_glnexus_run_2_18_wagyuref.bcf
 ```
 
+
 Filter hom nonref cases
+
 
 ```
 #!/bin/bash
@@ -214,7 +217,9 @@ bcftools view -Ob -i 'GT[2]="AA" && GT[3]="AA" && GT[5]="AA" && GT[6]="AA" && GT
 bcftools view -H hom_nonref_cases.bcf | wc -l
 ```
 
+
 Filter out hom nonref controls
+
 
 ```
 #!/bin/bash
@@ -230,5 +235,4 @@ Filter out hom nonref controls
 module load bcftools
 bcftools view -Ob -i 'GT[0]!="AA" && GT[1]!="AA" && GT[4]!="AA" && GT[12]!="AA" && GT[13]!="AA" && GT[15]!="AA" && GT[16]!="AA" && GT[18]!="AA" && GT[$
 bcftools view -H filt-cases-noncases.bcf | wc -l
-
 ```

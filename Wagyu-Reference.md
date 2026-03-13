@@ -173,6 +173,7 @@ for bam in /lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/wagyu_ref/map; 
     --intermediate_results_dir ${intermediate_dir} \
     --num_shards=${SLURM_NTASKS}
 done
+```
 
 GLnexus
 

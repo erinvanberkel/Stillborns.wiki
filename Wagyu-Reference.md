@@ -56,6 +56,42 @@ do
       MINLEN:75
 done
 ```
+FastQC
+
+```
+#!/bin/bash
+#SBATCH -J All_fastqc
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=3
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
+
+module load fastqc
+
+fastqc --threads 3 /lustre/isaac24/scratch/evanberk/stillborn/ultima_trim_files/trim3/*.fastq.gz
+```
+
+MultiQC
+
+```
+#!/bin/bash
+#SBATCH -J multiqc
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=1
+#SBATCH -A ACF-UTK0171
+#SBATCH -p condo-trowan1
+#SBATCH -q condo
+#SBATCH -t 50:00:00
+
+function multiqc() {
+    singularity exec docker://multiqc/multiqc:latest multiqc "${@}"
+}
+
+multiqc . -o multiqc_report_test -n wagyu_multiqc_test.html
+```
+Generates a folder with multiqc associated files
 
 
 Mapping

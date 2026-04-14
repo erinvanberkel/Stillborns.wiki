@@ -1,5 +1,8 @@
 Welcome to the Stillborns wiki!
 
+Original file location: /lustre/isaac24/proj/UTK0204/UTKGenomicsCoreSequencingData/250131_A01770_0094_BHT22JDSXC/UTK0204_jbeever_SplitLane_S4_250131/fastq
+
+
 Trim the fastq files
 
 

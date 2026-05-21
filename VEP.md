@@ -77,3 +77,40 @@ with open(vep_tsv) as fin, open(out_tsv, "w") as fout:
 print(f"Wrote {out_tsv}")
 PY
 ```
+
+Extract missense variants
+```
+awk -F'\t' '
+/^#/ {next}
+$6 ~ /(^|,)missense_variant(,|$)/ && $16 ~ /^[0-9]+$/ && $17 ~ /^[A-Z]\/[A-Z]$/ {
+  split($17,a,"/")
+  print $1 "\t" $4 "\t" $8 "\t" a[1] $16 a[2]
+}
+' stillborn_homalt_cases_not_noncases_sift.tsv > missense_substitutions.tsv
+```
+```
+awk -F'\t' '{print $1 "\t" $2 "\t" $3 "\t" $4 "\t" $8}' wagyu_missense_for_sift.tsv > missense_for_scoring.tsv
+head missense_for_scoring.tsv
+wc -l missense_for_scoring.tsv
+```
+Remove duplicate lines
+```
+awk '!seen[$0]++' wagyu_missense_for_sift.tsv > wagyu_missense_for_sift_unique.tsv
+wc -l wagyu_missense_for_sift_unique.tsv
+```
+
+Make the scoring file
+
+```
+awk -F'\t' '{print $1 "\t" $2 "\t" $3 "\t" $4 "\t" $8}' wagyu_missense_for_sift_unique.tsv > missense_for_scoring.tsv
+wc -l missense_for_scoring.tsv
+head missense_for_scoring.tsv
+
+```
+
+Download peptide FASTA
+
+```
+wget https://ftp.ensembl.org/pub/release-115/fasta/bos_taurus_wagyu/pep/Bos_taurus_wagyu.ASM4028618v1.pep.all.fa.gz
+```
+

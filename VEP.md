@@ -368,3 +368,65 @@ tail -n +2 sift_input/sift_batches.tsv | while IFS=$'\t' read -r tx fasta subst_
 done
 ```
 
+SIFT Script
+
+```
+#!/bin/bash
+set -euo pipefail
+
+INPUT_TSV="sift_input/sift_batches.tsv"
+DB_FASTA="Bos_taurus_wagyu.ASM4028618v1.pep.all.fa"
+SUBST_DIR="sift_input_subst"
+OUT_DIR="sift_results"
+THREADS=4
+
+mkdir -p "$OUT_DIR"
+
+# Skip header and run one transcript at a time
+TAIL_CMD=$(command -v tail)
+"$TAIL_CMD" -n +2 "$INPUT_TSV" | while IFS=$'\t' read -r tx fasta subst_file n; do
+    echo "[$(date '+%F %T')] Running $tx ($n substitutions)"
+    mkdir -p "$OUT_DIR/$tx"
+
+    # Skip completed jobs unless output is missing/empty
+    if [[ -s "$OUT_DIR/$tx/${tx}.SIFTprediction" ]]; then
+        echo "[$(date '+%F %T')] Skipping $tx (already completed)"
+        continue
+    fi
+
+    sift4g \
+      -q "$fasta" \
+      -d "$DB_FASTA" \
+      --subst "$SUBST_DIR" \
+      --out "$OUT_DIR/$tx" \
+      -t "$THREADS"
+
+done
+
+echo "[$(date '+%F %T')] All jobs finished."
+```
+
+Merge SIFT Outputs
+
+```
+python - <<'PY'
+from pathlib import Path
+
+out = "all_sift_predictions.tsv"
+base = Path("sift_results")
+
+with open(out, "w") as fout:
+    fout.write("Transcript\tSubstitution\tPrediction\tScore\tMedianInfo\tNumSeqsAtPosition\tNumSequences\n")
+
+    for pred_file in sorted(base.glob("*/*.SIFTprediction")):
+        tx = pred_file.parent.name
+        with open(pred_file) as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                fout.write(f"{tx}\t{line}\n")
+
+print(f"Wrote {out}")
+PY
+```

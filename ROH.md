@@ -79,4 +79,18 @@ Median FROH_GT4MB = 0.116803
 Mean FROH_GT4MB = 0.121382
 Max FROH_GT4MB = 0.534733
 ```
+Summary table
 
+```
+sort -k3,3gr stillborn_allchr_roh.froh_gt4mb.tsv | head
+436714-UT_Beever_Waygu00K_96_61-Z0302-TWIST-1_wagyu_sorted      1528198789      0.534733        91
+A1_P_sorted     812713256       0.284377        73
+436714-UT_Beever_Waygu00K_962-Z0297-TWIST-12_wagyu_sorted       765601025       0.267892        70
+21P_wagyuref_sorted     753301109       0.263588        66
+8P_wagyuref_sorted      735779256       0.257457        70
+436714-UT_Beever_Waygu00K_96_85-Z0304-TWIST-1_wagyu_sorted      695313878       0.243298        60
+A2_wagyu_ref_sorted     639261030       0.223684        61
+9194_wagyuref_sorted    599169666       0.209656        67
+436714-UT_Beever_Waygu00K_96_6-Z0297-TWIST-6_wagyu_sorted       595270704       0.208292        72
+436714-UT_Beever_Waygu00K_96_58-Z0301-TWIST-10_wagyu_sorted     582546225       0.203839        53
+```

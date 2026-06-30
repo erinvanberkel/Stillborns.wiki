@@ -24,6 +24,7 @@ Mean FROH = 0.309381
 Max FROH = 0.538226
 ```
 
+ROHs over 1 Mb
 ```
 awk 'NR>1{print $3}' stillborn_allchr_roh.froh_gt1mb.tsv | sort -g | awk '
 > BEGIN{min=""; max=0; sum=0; n=0}
@@ -50,6 +51,7 @@ Mean FROH_GT1MB = 0.174967
 Max FROH_GT1MB = 0.538226
 ```
 
+ROHs over 4 Mb
 ```
 awk 'NR>1{print $3}' stillborn_allchr_roh.froh_gt4mb.tsv | sort -g | awk '
 > BEGIN{min=""; max=0; sum=0; n=0}

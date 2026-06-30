@@ -1,0 +1,78 @@
+```
+awk '$1!="SAMPLE"{print $3}' stillborn_allchr_roh.froh.tsv | sort -g | awk '
+> BEGIN{min=""; max=0; sum=0; n=0}
+> {
+>   if(min=="" || $1<min) min=$1;
+>   if($1>max) max=$1;
+>   sum+=$1;
+>   a[n++]=$1
+> }
+> END{
+>   if(n==0){print "No samples found"; exit}
+>   if(n%2==1) med=a[int(n/2)];
+>   else med=(a[n/2-1]+a[n/2])/2;
+>   print "N =", n;
+>   print "Min FROH =", min;
+>   print "Median FROH =", med;
+>   print "Mean FROH =", sum/n;
+>   print "Max FROH =", max;
+> }'
+N = 123
+Min FROH = 0.0411993
+Median FROH = 0.310684
+Mean FROH = 0.309381
+Max FROH = 0.538226
+```
+
+```
+awk 'NR>1{print $3}' stillborn_allchr_roh.froh_gt1mb.tsv | sort -g | awk '
+> BEGIN{min=""; max=0; sum=0; n=0}
+> {
+>   if(min=="" || $1<min) min=$1;
+>   if($1>max) max=$1;
+>   sum+=$1;
+>   a[n++]=$1
+> }
+> END{
+>   if(n==0){print "No samples with ROH >1 Mb"; exit}
+>   if(n%2==1) med=a[int(n/2)];
+>   else med=(a[n/2-1]+a[n/2])/2;
+>   print "N =", n;
+>   print "Min FROH_GT1MB =", min;
+>   print "Median FROH_GT1MB =", med;
+>   print "Mean FROH_GT1MB =", sum/n;
+>   print "Max FROH_GT1MB =", max;
+> }'
+N = 123
+Min FROH_GT1MB = 0.00602746
+Median FROH_GT1MB = 0.17062
+Mean FROH_GT1MB = 0.174967
+Max FROH_GT1MB = 0.538226
+```
+
+```
+awk 'NR>1{print $3}' stillborn_allchr_roh.froh_gt4mb.tsv | sort -g | awk '
+> BEGIN{min=""; max=0; sum=0; n=0}
+> {
+>   if(min=="" || $1<min) min=$1;
+>   if($1>max) max=$1;
+>   sum+=$1;
+>   a[n++]=$1
+> }
+> END{
+>   if(n==0){print "No samples with ROH >4 Mb"; exit}
+>   if(n%2==1) med=a[int(n/2)];
+>   else med=(a[n/2-1]+a[n/2])/2;
+>   print "N =", n;
+>   print "Min FROH_GT4MB =", min;
+>   print "Median FROH_GT4MB =", med;
+>   print "Mean FROH_GT4MB =", sum/n;
+>   print "Max FROH_GT4MB =", max;
+> }'
+N = 123
+Min FROH_GT4MB = 0.00294545
+Median FROH_GT4MB = 0.116803
+Mean FROH_GT4MB = 0.121382
+Max FROH_GT4MB = 0.534733
+```
+

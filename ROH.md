@@ -83,6 +83,8 @@ Summary table
 
 ```
 sort -k3,3gr stillborn_allchr_roh.froh_gt4mb.tsv | head
+```
+```
 436714-UT_Beever_Waygu00K_96_61-Z0302-TWIST-1_wagyu_sorted      1528198789      0.534733        91
 A1_P_sorted     812713256       0.284377        73
 436714-UT_Beever_Waygu00K_962-Z0297-TWIST-12_wagyu_sorted       765601025       0.267892        70
@@ -97,8 +99,9 @@ A2_wagyu_ref_sorted     639261030       0.223684        61
 
 ```
 (base) [evanberk@login2 roh]$ grep -v '^SAMPLE' stillborn_allchr_roh.froh.tsv | sort -k3,3gr | head
+```
 
-
+```
 436714-UT_Beever_Waygu00K_96_61-Z0302-TWIST-1_wagyu_sorted      1583459389      0.554069        98
 A1_P_sorted     1362192719      0.476646        4331
 8P_wagyuref_sorted      1349382596      0.472163        4345

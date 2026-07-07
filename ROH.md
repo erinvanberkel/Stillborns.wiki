@@ -94,3 +94,19 @@ A2_wagyu_ref_sorted     639261030       0.223684        61
 436714-UT_Beever_Waygu00K_96_6-Z0297-TWIST-6_wagyu_sorted       595270704       0.208292        72
 436714-UT_Beever_Waygu00K_96_58-Z0301-TWIST-10_wagyu_sorted     582546225       0.203839        53
 ```
+
+```
+(base) [evanberk@login2 roh]$ grep -v '^SAMPLE' stillborn_allchr_roh.froh.tsv | sort -k3,3gr | head
+
+
+436714-UT_Beever_Waygu00K_96_61-Z0302-TWIST-1_wagyu_sorted      1583459389      0.554069        98
+A1_P_sorted     1362192719      0.476646        4331
+8P_wagyuref_sorted      1349382596      0.472163        4345
+21P_wagyuref_sorted     1306981910      0.457327        4449
+A2_wagyu_ref_sorted     1273925473      0.44576 4744
+9194_wagyuref_sorted    1244680876      0.435527        4472
+436714-UT_Beever_Waygu00K_96_6-Z0297-TWIST-6_wagyu_sorted       1200738951      0.420151        2997
+B2_wagyuref_sorted      1193189302      0.41751 4842
+436714-UT_Beever_Waygu00K_96_85-Z0304-TWIST-1_wagyu_sorted      1159055289      0.405566        1922
+15P_wagyuref_sorted     1153118640      0.403488        4983
+```

@@ -104,6 +104,7 @@ Top ROH Samples
 (base) [evanberk@login2 roh]$ grep -v '^SAMPLE' stillborn_allchr_roh.froh.tsv | sort -k3,3gr | head
 ```
 
+Bp in ROH | FROH | Number of ROH
 
 ```
 436714-UT_Beever_Waygu00K_96_61-Z0302-TWIST-1_wagyu_sorted      1583459389      0.554069        98

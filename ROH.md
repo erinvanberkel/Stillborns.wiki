@@ -118,3 +118,133 @@ B2_wagyuref_sorted      1193189302      0.41751 4842
 436714-UT_Beever_Waygu00K_96_85-Z0304-TWIST-1_wagyu_sorted      1159055289      0.405566        1922
 15P_wagyuref_sorted     1153118640      0.403488        4983
 ```
+
+
+PLINK Script
+```
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Usage:
+#   bash plink_roh_pipeline.sh input.bcf outprefix
+# Example:
+#   bash plink_roh_pipeline.sh stillborn_allchr_roh.autosomes.snps.bcf stillborn
+
+INPUT_BCF="${1:?Provide input BCF}"
+OUT="${2:-stillborn}"
+THREADS="${THREADS:-4}"
+CHR_SET="${CHR_SET:-29}"
+
+# QC / ROH tuning parameters
+GENO="${GENO:-0.02}"
+MIND_INITIAL="${MIND_INITIAL:-0.20}"
+MIND_FINAL="${MIND_FINAL:-0.03}"
+MAF="${MAF:-0.05}"
+PRUNE_WINDOW="${PRUNE_WINDOW:-50}"
+PRUNE_STEP="${PRUNE_STEP:-5}"
+PRUNE_R2="${PRUNE_R2:-0.2}"
+ROH_SNP="${ROH_SNP:-50}"
+ROH_KB="${ROH_KB:-1000}"
+ROH_DENSITY="${ROH_DENSITY:-50}"
+ROH_GAP="${ROH_GAP:-1000}"
+ROH_WINDOW_SNP="${ROH_WINDOW_SNP:-50}"
+ROH_WINDOW_HET="${ROH_WINDOW_HET:-1}"
+ROH_WINDOW_MISSING="${ROH_WINDOW_MISSING:-5}"
+ROH_WINDOW_THRESHOLD="${ROH_WINDOW_THRESHOLD:-0.05}"
+
+module load anaconda3
+conda activate ~/envs/plink
+
+# 1) Import BCF to PLINK2 format.
+plink2 \
+  --threads "${THREADS}" \
+  --bcf "${INPUT_BCF}" \
+  --vcf-half-call missing \
+  --snps-only just-acgt \
+  --max-alleles 2 \
+  --set-all-var-ids @:#:\$r:\$a \
+  --make-pgen \
+  --out "${OUT}_autosomes"
+
+# 2) Initial QC with a loose sample-missingness filter.
+plink2 \
+  --threads "${THREADS}" \
+  --pfile "${OUT}_autosomes" \
+  --chr-set "${CHR_SET}" \
+  --geno "${GENO}" \
+  --mind "${MIND_INITIAL}" \
+  --maf "${MAF}" \
+  --make-pgen \
+  --out "${OUT}_qc_mind20"
+
+# 3) Optional sample-missingness report on the QC set.
+plink2 \
+  --threads "${THREADS}" \
+  --pfile "${OUT}_qc_mind20" \
+  --chr-set "${CHR_SET}" \
+  --missing sample-only \
+  --out "${OUT}_qc_mind20_missing"
+
+# 4) Final sample filter after bad variants have been removed.
+plink2 \
+  --threads "${THREADS}" \
+  --pfile "${OUT}_qc_mind20" \
+  --chr-set "${CHR_SET}" \
+  --mind "${MIND_FINAL}" \
+  --make-pgen \
+  --out "${OUT}_qc_final"
+
+# 5) LD pruning for heterozygosity-based inbreeding estimation.
+plink2 \
+  --threads "${THREADS}" \
+  --pfile "${OUT}_qc_final" \
+  --chr-set "${CHR_SET}" \
+  --indep-pairwise "${PRUNE_WINDOW}" "${PRUNE_STEP}" "${PRUNE_R2}" \
+  --out "${OUT}_qc_final"
+
+plink2 \
+  --threads "${THREADS}" \
+  --pfile "${OUT}_qc_final" \
+  --chr-set "${CHR_SET}" \
+  --extract "${OUT}_qc_final.prune.in" \
+  --make-pgen \
+  --out "${OUT}_qc_final_pruned"
+
+# 6) Heterozygosity-based inbreeding coefficient.
+plink2 \
+  --threads "${THREADS}" \
+  --pfile "${OUT}_qc_final_pruned" \
+  --chr-set "${CHR_SET}" \
+  --het \
+  --out "${OUT}_inbreeding"
+
+# 7) Convert the unpruned QC set to PLINK 1 format for ROH.
+plink2 \
+  --threads "${THREADS}" \
+  --pfile "${OUT}_qc_final" \
+  --chr-set "${CHR_SET}" \
+  --make-bed \
+  --out "${OUT}_qc_final"
+
+# 8) ROH calling on the unpruned QC set.
+plink \
+  --bfile "${OUT}_qc_final" \
+  --chr-set "${CHR_SET}" \
+  --allow-extra-chr \
+  --homozyg \
+  --homozyg-snp "${ROH_SNP}" \
+  --homozyg-kb "${ROH_KB}" \
+  --homozyg-density "${ROH_DENSITY}" \
+  --homozyg-gap "${ROH_GAP}" \
+  --homozyg-window-snp "${ROH_WINDOW_SNP}" \
+  --homozyg-window-het "${ROH_WINDOW_HET}" \
+  --homozyg-window-missing "${ROH_WINDOW_MISSING}" \
+  --homozyg-window-threshold "${ROH_WINDOW_THRESHOLD}" \
+  --out "${OUT}_roh"
+
+echo "Done. Key outputs:"
+echo "  ${OUT}_inbreeding.het"
+echo "  ${OUT}_roh.hom"
+echo "  ${OUT}_roh.hom.indiv"
+echo "  ${OUT}_roh.hom.summary"
+```

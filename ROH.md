@@ -153,7 +153,7 @@ ROH_WINDOW_MISSING="${ROH_WINDOW_MISSING:-5}"
 ROH_WINDOW_THRESHOLD="${ROH_WINDOW_THRESHOLD:-0.05}"
 
 module load anaconda3
-conda activate ~/envs/plink
+conda activate /lustre/isaac24/scratch/evanberk/envs/plink
 
 # 1) Import BCF to PLINK2 format.
 plink2 \

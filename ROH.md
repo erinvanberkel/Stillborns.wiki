@@ -259,28 +259,26 @@ awk 'NR==FNR {keep[$1]=1; next} NR==1 || ($2 in keep)' sample_names.txt ../still
 awk 'NR>1 {print $4 "\t" ($7-1) "\t" $8 "\t" $2}' selected_samples.roh.hom > selected_samples_roh.bed
 
 Bedtools method
-#Sort in chromosome order
+#Sort ROHs into chromosome order
+
 sort -k1,1 -k2,2n selected_samples_roh.bed > selected_samples_roh_sorted.bed
 
 #Merge the regions
+
 bedtools merge \
   -i selected_samples_roh_sorted.bed \
   -c 4 \
   -o distinct,count_distinct > selected_samples_roh_islands.bed
 
 #Clean up the gene accessions file in case there are any negative values in coordinates
+
 awk 'BEGIN{OFS="\t"} {start=$2-1; if (start<0) start=0; name=($5=="." ? $4 : $5); print $1, start, $3, name}' \
 >   /lustre/isaac24/scratch/evanberk/vep/ensembl-vep/ensembl_genes_accessions.bed \
 >   > /lustre/isaac24/scratch/evanberk/vep/ensembl-vep/ensembl_genes_accessions_clean.bed
 
-(base) [evanberk@login2 polled]$ awk '$2 < 0' /lustre/isaac24/scratch/evanberk/vep/ensembl-vep/ensembl_genes_accessions_clean.bed | head
+awk '$2 < 0' /lustre/isaac24/scratch/evanberk/vep/ensembl-vep/ensembl_genes_accessions_clean.bed | head
 
 #Overlap with gene names
-bedtools intersect \
->   -a selected_samples_roh_sorted.bed \
->   -b /lustre/isaac24/scratch/evanberk/vep/ensembl-vep/ensembl_genes_accessions_clean.bed \
->   -wa -wb > roh_gene_overlap.tsv
-
 
 bedtools intersect -a /lustre/isaac24/scratch/evanberk/vep/ensembl-vep/ensembl_genes_accessions_clean.bed -b selected_samples_roh_islands.bed -wa -wb > gene_sample_roh_overlap.tsv
 

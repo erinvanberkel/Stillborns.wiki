@@ -1,3 +1,5 @@
+Scripts to get the genotype file into plink format
+
 ```
 python plink_convert.py \
 >   --genotypes ultima/renamed_reports/ultima_genotypes_combined.snps \

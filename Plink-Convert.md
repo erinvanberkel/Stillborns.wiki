@@ -123,7 +123,7 @@ with open(args.genotypes, newline="") as source, open(out.with_suffix(".ped"), "
 
 print(f"Wrote {out}.ped, {out}.map ({n_samples} samples, {len(markers)} markers)")
 print("Sample marker-match counts: " + ", ".join(f"{count} x {n}" for n, count in sorted(coverage.items())))
-
+```
 ```
 plink --file bovine100k --cow --allow-extra-chr \
 >   --make-bed --out bovine100k_raw

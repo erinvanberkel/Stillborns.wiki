@@ -303,6 +303,7 @@ sort -k6,6gr bovine100k_geno_missing.imiss | head
   9M   9M          Y       87    75994 0.001145
 152M 152M          Y       46    75994 0.0006053
 ```
+```
 plink --bfile bovine100k_qc --cow \
 >   --indep-pairwise 50 5 0.5 \
 >   --out bovine100k_ldpruned
